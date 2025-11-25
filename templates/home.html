@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home — Secure Auth{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <div class="card-body">
+        <h1 class="display-5">Welcome</h1>
+        <p class="lead">This is a minimal secure authentication demo. Use the navigation above to register or log in.</p>
+
+        {% if user.is_authenticated %}
+          <p>Signed in as <strong>{{ user.username }}</strong>. <a href="{% url 'users:dashboard' %}">Go to Dashboard</a></p>
+        {% else %}
+          <p>
+            <a class="btn btn-primary me-2" href="{% url 'users:register' %}">Create account</a>
+            <a class="btn btn-outline-primary" href="{% url 'users:login' %}">Login</a>
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
